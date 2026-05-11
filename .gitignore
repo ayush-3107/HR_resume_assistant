@@ -1,0 +1,104 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# =========================
+# Environment Variables
+# =========================
+.env
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Database
+# =========================
+*.db
+*.sqlite3
+
+# =========================
+# Pytest / Coverage
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Build Files
+# =========================
+build/
+dist/
+*.egg-info/
+
+# =========================
+# Uploaded Files
+# (optional depending on repo policy)
+# =========================
+data/uploaded_resumes/*
+data/uploaded_jd/*
+
+# Keep folder structure
+!data/uploaded_resumes/.gitkeep
+!data/uploaded_jd/.gitkeep
+
+# =========================
+# Parsed Outputs
+# =========================
+data/parsed_resumes/*
+data/parsed_jd/*
+data/embeddings/*
+data/reports/*
+data/cache/*
+
+# Keep folder structure
+!data/parsed_resumes/.gitkeep
+!data/parsed_jd/.gitkeep
+!data/embeddings/.gitkeep
+!data/reports/.gitkeep
+!data/cache/.gitkeep
+
+# =========================
+# Model / Vector Stores
+# =========================
+*.faiss
+*.pkl
+*.npy
+
+# =========================
+# Streamlit
+# =========================
+.streamlit/
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Temporary Files
+# =========================
+temp/
+tmp/
+*.tmp
