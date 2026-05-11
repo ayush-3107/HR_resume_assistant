@@ -1,0 +1,69 @@
+{
+    "name": "Ayush Singhal",
+    "email": "ayushsinghal3107@gmail.com",
+    "phone": "8950588923",
+    "skills": [
+        "C",
+        "Deep Learning",
+        "FAISS",
+        "Gemini API",
+        "Git",
+        "GitHub",
+        "Machine Learning",
+        "MongoDB",
+        "NLP",
+        "NodeJS",
+        "Python",
+        "React",
+        "ReactJS",
+        "Streamlit"
+    ],
+    "education": {
+        "degree": "Bachelor of Technology",
+        "college": "National Institute of Technology , Kurukshetra",
+        "cgpa": "9.1263"
+    },
+    "experience": [
+        {
+            "company": "Bachelor of Technology in Arti\ufb01cial Intelligence and Machine Learning CGPA: 9.1263 (upto 5th sem)",
+            "role": "Developers Tools: Postman, VS Code, Git, GitHub, Jupyter Notebook"
+        },
+        {
+            "company": "Mindtrade Securities LLP ( Algorithmic Trading Firm )",
+            "role": "Software Engineer Intern | C++, Python"
+        }
+    ],
+    "projects": [
+        {
+            "project_name": "Software Engineer Intern",
+            "technologies": [
+                "C++",
+                "Python"
+            ]
+        },
+        {
+            "project_name": "LearnMate (AI-Powered Learning Assistant)",
+            "technologies": [
+                "Streamlit",
+                "FAISS",
+                "Gemini API",
+                "NLP"
+            ]
+        },
+        {
+            "project_name": "Stock Visualization Dashboard",
+            "technologies": [
+                "Streamlit",
+                "Python",
+                "Plotly"
+            ]
+        },
+        {
+            "project_name": "Scheduline",
+            "technologies": [
+                "React",
+                "Tailwind CSS"
+            ]
+        }
+    ]
+}
