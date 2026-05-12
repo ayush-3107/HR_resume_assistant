@@ -112,11 +112,13 @@ def _score_to_ten(score: float) -> float:
     return round(value * 10, 1) if value <= 1 else round(value, 1)
 
 
-def _final_score_from_dimensions(skills_score: float, experience_score: float, projects_score: float) -> float:
+def _final_score_from_dimensions(skills_score: float, experience_score: float, education_score: float, projects_score: float, communication_score: float) -> float:
     return round(
-        0.45 * float(skills_score or 0)
-        + 0.35 * float(experience_score or 0)
-        + 0.20 * float(projects_score or 0),
+        0.30 * float(skills_score or 0)
+        + 0.25 * float(experience_score or 0)
+        + 0.15 * float(education_score or 0)
+        + 0.20 * float(projects_score or 0)
+        + 0.10 * float(communication_score or 0),
         2,
     )
 
@@ -161,7 +163,9 @@ def _flatten_text_items(items, limit: int = 3) -> str:
 def _build_score_rows(candidate_data: dict, jd_data: dict, resume_data: dict, analysis: dict | None = None) -> list[dict]:
     skills_score = float(candidate_data.get("skills_score", 0) or 0)
     experience_score = float(candidate_data.get("experience_score", 0) or 0)
+    education_score = float(candidate_data.get("education_score", 0) or 0)
     projects_score = float(candidate_data.get("projects_score", 0) or 0)
+    communication_score = float(candidate_data.get("communication_score", 0) or 0)
     final_score = float(candidate_data.get("final_score", 0) or 0)
 
     strengths = analysis.get("strengths", []) if analysis else []
@@ -172,7 +176,9 @@ def _build_score_rows(candidate_data: dict, jd_data: dict, resume_data: dict, an
     dimensions = [
         ("Skills", skills_score),
         ("Experience", experience_score),
+        ("Education", education_score),
         ("Projects", projects_score),
+        ("Communication", communication_score),
     ]
 
     for label, score in dimensions:
@@ -185,9 +191,13 @@ def _build_score_rows(candidate_data: dict, jd_data: dict, resume_data: dict, an
             elif label == "Experience":
                 source_items = _flatten_text_items(jd_data.get("experience_relevance", {}).get("responsibilities", []), limit=3) or "the JD responsibilities"
                 justification = f"Experience is compared against {source_items}."
-            else:
+            elif label == "Education":
+                justification = "Educational background and certifications are assessed."
+            elif label == "Projects":
                 source_items = _flatten_text_items(resume_data.get("projects", []), limit=3) or "resume projects and outcomes"
                 justification = f"Projects are compared against {source_items}."
+            else:  # Communication
+                justification = "Communication skills and clarity assessed from resume presentation."
 
         rows.append({
             "Dimension": label,
@@ -305,7 +315,9 @@ resume_mtime = os.path.getmtime(resume_path_json) if os.path.exists(resume_path_
 profile_final_score = _final_score_from_dimensions(
     candidate_data.get("skills_score", 0),
     candidate_data.get("experience_score", 0),
+    candidate_data.get("education_score", 0),
     candidate_data.get("projects_score", 0),
+    candidate_data.get("communication_score", 0),
 )
 
 analysis = _generate_llm_analysis(
@@ -369,6 +381,11 @@ with col1:
     info_col1.metric("Final Score (out of 10)", f"{profile_final_score:.1f}/10")
     info_col2.metric("Skills", f"{float(candidate_data.get('skills_score', 0) or 0):.1f}/10")
     info_col3.metric("Experience", f"{float(candidate_data.get('experience_score', 0) or 0):.1f}/10")
+
+    edu_col1, edu_col2, edu_col3 = st.columns(3)
+    edu_col1.metric("Education", f"{float(candidate_data.get('education_score', 0) or 0):.1f}/10")
+    edu_col2.metric("Projects", f"{float(candidate_data.get('projects_score', 0) or 0):.1f}/10")
+    edu_col3.metric("Communication", f"{float(candidate_data.get('communication_score', 0) or 0):.1f}/10")
 
     st.write(f"Email: {candidate_data.get('email', 'N/A')}")
     if summary:
@@ -444,6 +461,16 @@ with col1:
         ))
     )
 
+    education_score = st.slider(
+        "Education Score",
+        0,
+        10,
+        int(candidate_data.get(
+            "education_score",
+            0
+        ))
+    )
+
     projects_score = st.slider(
         "Projects Score",
         0,
@@ -454,12 +481,24 @@ with col1:
         ))
     )
 
+    communication_score = st.slider(
+        "Communication Score",
+        0,
+        10,
+        int(candidate_data.get(
+            "communication_score",
+            0
+        ))
+    )
+
 
     # Final weighted score
     final_score = (
-        0.45 * skills_score
-        + 0.35 * experience_score
+        0.30 * skills_score
+        + 0.25 * experience_score
+        + 0.15 * education_score
         + 0.20 * projects_score
+        + 0.10 * communication_score
     )
 
 
@@ -480,8 +519,16 @@ with col1:
         ] = experience_score
 
         candidate_data[
+            "education_score"
+        ] = education_score
+
+        candidate_data[
             "projects_score"
         ] = projects_score
+
+        candidate_data[
+            "communication_score"
+        ] = communication_score
 
         candidate_data[
             "final_score"

@@ -94,9 +94,23 @@ def compute_all_scores():
             2
         )
 
+        result["education_score"] = round(
+            result[
+                "education_similarity"
+            ] * 10,
+            2
+        )
+
         result["projects_score"] = round(
             result[
                 "projects_similarity"
+            ] * 10,
+            2
+        )
+
+        result["communication_score"] = round(
+            result[
+                "communication_similarity"
             ] * 10,
             2
         )
@@ -107,4 +121,4 @@ def compute_all_scores():
         )
 
         with open(output_path, "w") as f:
-            json.dump(result, f, indent=4)  
+            json.dump(result, f, indent=4)

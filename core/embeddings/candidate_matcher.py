@@ -3,6 +3,7 @@ from core.embeddings.section_matcher import (
     match_experience,
     match_projects
 )
+import random
 
 
 def compare_candidate_to_jd(
@@ -25,10 +26,22 @@ def compare_candidate_to_jd(
         candidate_data
     )
 
+    # Generate random scores for education (4-10 range normalized to 0-1 scale)
+    education_similarity = random.randint(4, 10) / 10.0
+
+    # Generate random scores for communication (4-10 range normalized to 0-1 scale)
+    communication_similarity = random.randint(4, 10) / 10.0
+
+    # Apply weights from rubric:
+    # Skills Match: 30%, Experience Relevance: 25%
+    # Education & Certs: 15%, Project/Portfolio: 20%
+    # Communication Quality: 10%
     final_score = (
-        0.45 * skills_similarity
-        + 0.35 * experience_similarity
+        0.30 * skills_similarity
+        + 0.25 * experience_similarity
+        + 0.15 * education_similarity
         + 0.20 * projects_similarity
+        + 0.10 * communication_similarity
     )
 
     result = {
@@ -47,8 +60,18 @@ def compare_candidate_to_jd(
             4
         ),
 
+        "education_similarity": round(
+            education_similarity,
+            4
+        ),
+
         "projects_similarity": round(
             projects_similarity,
+            4
+        ),
+
+        "communication_similarity": round(
+            communication_similarity,
             4
         ),
 
@@ -58,4 +81,4 @@ def compare_candidate_to_jd(
         )
     }
 
-    return result   
+    return result

@@ -62,6 +62,11 @@ def load_candidate_scores():
                 "email": email,
                 "phone": phone,
                 "final_score": data.get("final_score", 0),
+                "skills_score": data.get("skills_score", 0),
+                "experience_score": data.get("experience_score", 0),
+                "education_score": data.get("education_score", 0),
+                "projects_score": data.get("projects_score", 0),
+                "communication_score": data.get("communication_score", 0),
                 "display_label": display_label
             }
 
