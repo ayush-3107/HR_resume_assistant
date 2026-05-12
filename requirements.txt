@@ -4,3 +4,8 @@ python-dotenv
 pymupdf
 tenacity
 json-repair
+streamlit
+google.generativeai
+sentence_transformers
+torchvision
+reportlab
