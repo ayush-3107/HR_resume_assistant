@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import os
 import json
+import shutil
 
 from core.pipeline.pipeline_runner import (
     run_complete_pipeline
@@ -14,6 +15,33 @@ from frontend.utils.data_loader import (
 from frontend.utils.pdf_generator import (
     generate_pdf_report
 )
+
+
+# =====================================
+# CLEANUP GENERATED DATA ON STARTUP
+# =====================================
+
+def cleanup_generated_data():
+    """Delete all generated profiles, scores, and parsed data on app restart."""
+    folders_to_clear = [
+        "data/candidate_profiles",
+        "data/scores",
+        "data/parsed_resumes",
+        "data/parsed_jd",
+        "data/embeddings",
+    ]
+    for folder in folders_to_clear:
+        if os.path.exists(folder):
+            try:
+                shutil.rmtree(folder)
+                os.makedirs(folder, exist_ok=True)
+            except Exception as e:
+                print(f"Warning: Could not clear {folder}: {e}")
+
+# Run cleanup only on first app load (not on reruns)
+if "cleanup_done" not in st.session_state:
+    cleanup_generated_data()
+    st.session_state.cleanup_done = True
 
 
 # =====================================
@@ -250,19 +278,24 @@ if process_clicked:
     # RUN COMPLETE PIPELINE
     # =====================================
 
-    with st.spinner(
-        "Processing candidates..."
-    ):
+    try:
+        with st.spinner(
+            "Processing candidates..."
+        ):
+            run_complete_pipeline(
+                jd_path,
+                resume_paths
+            )
 
-        run_complete_pipeline(
-            jd_path,
-            resume_paths
+        st.success(
+            "Candidates processed successfully!"
         )
 
-
-    st.success(
-        "Candidates processed successfully!"
-    )
+    except Exception as e:
+        st.error(
+            f"Error processing candidates: {str(e)}"
+        )
+        st.stop()
 
     st.rerun()
 
