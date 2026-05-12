@@ -1,8 +1,11 @@
 import os
 import json
 
+from pathlib import Path
+
 
 SCORES_FOLDER = "data/scores"
+PARSED_RESUMES_FOLDER = Path("data/parsed_resumes")
 
 
 
@@ -36,6 +39,17 @@ def load_candidate_scores():
             )
 
             email = data.get("email", "")
+            phone = data.get("phone", "")
+
+            if not phone:
+                parsed_resume_path = PARSED_RESUMES_FOLDER / f"{candidate_id}.json"
+                if parsed_resume_path.exists():
+                    try:
+                        with open(parsed_resume_path, "r", encoding="utf-8") as parsed_file:
+                            parsed_resume = json.load(parsed_file)
+                        phone = parsed_resume.get("phone", "")
+                    except Exception:
+                        phone = ""
 
             if email:
                 display_label = f"{candidate_name} ({email}) [{candidate_id}]"
@@ -46,6 +60,7 @@ def load_candidate_scores():
                 "candidate_id": candidate_id,
                 "candidate_name": candidate_name,
                 "email": email,
+                "phone": phone,
                 "final_score": data.get("final_score", 0),
                 "display_label": display_label
             }

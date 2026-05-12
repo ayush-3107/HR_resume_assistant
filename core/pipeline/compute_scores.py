@@ -77,6 +77,11 @@ def compute_all_scores():
             ""
         )
 
+        result["phone"] = candidate_data.get(
+            "phone",
+            ""
+        )
+
         result["skills_score"] = round(
             result["skills_similarity"] * 10,
             2
