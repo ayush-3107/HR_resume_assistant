@@ -1,4 +1,10 @@
-import fitz
+try:
+    import pymupdf as fitz
+except ImportError:
+    try:
+        import fitz
+    except ImportError:
+        fitz = None
 
 try:
     from docx import Document

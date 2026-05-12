@@ -46,3 +46,10 @@ class JDStructurer:
             raise Exception(
                 f"Failed to parse LLM JSON output: {str(e)}"
             )
+
+
+def build_jd_json(cleaned_text: str):
+
+    """Backward-compatible wrapper used by the pipeline import path."""
+
+    return JDStructurer().structure_jd(cleaned_text)

@@ -1,7 +1,12 @@
 import json
 import re
 
-from json_repair import repair_json
+try:
+    from json_repair import repair_json
+except ImportError:
+    # Fallback if json_repair not available
+    def repair_json(text):
+        return text
 
 
 def extract_json(text: str) -> dict:

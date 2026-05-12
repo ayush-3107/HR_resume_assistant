@@ -1,0 +1,396 @@
+/* ============================================================
+   HR Resume Shortlisting Agent — Global Stylesheet
+   Editorial minimal theme · Syne + DM Mono
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body,
+[data-testid="stAppViewContainer"],
+[data-testid="stApp"] {
+    background-color: #F7F6F2 !important;
+    font-family: 'Syne', sans-serif !important;
+}
+
+[data-testid="stSidebar"]  { display: none !important; }
+[data-testid="stToolbar"]  { display: none !important; }
+footer                     { display: none !important; }
+#MainMenu                  { display: none !important; }
+[data-testid="stDecoration"]{ display: none !important; }
+
+/* ── Main container ── */
+.block-container {
+    max-width: 860px !important;
+    padding: 40px 32px 80px !important;
+    margin: 0 auto !important;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3 {
+    font-family: 'Syne', sans-serif !important;
+    color: #1A1A18 !important;
+    letter-spacing: -0.02em !important;
+}
+
+/* ── Hero ── */
+.hero-container {
+    padding-bottom: 36px;
+    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+    margin-bottom: 4px;
+}
+.hero-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6B6B66;
+    border: 0.5px solid #D3D1C7;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+.hero-title {
+    font-family: 'Syne', sans-serif !important;
+    font-size: 56px !important;
+    font-weight: 800 !important;
+    line-height: 1.0 !important;
+    letter-spacing: -0.04em !important;
+    color: #1A1A18 !important;
+    margin: 0 0 12px !important;
+}
+.hero-subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #6B6B66;
+    letter-spacing: 0.04em;
+}
+.hero-subtitle span { margin: 0 8px; opacity: 0.35; }
+
+/* ── Section label ── */
+.section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6B6B66;
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: rgba(0,0,0,0.10);
+}
+
+/* ── Radio (JD mode) ── */
+[data-testid="stRadio"] > div {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+}
+[data-testid="stRadio"] label {
+    padding: 10px 22px !important;
+    border: 0.5px solid rgba(0,0,0,0.15) !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    cursor: pointer !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #6B6B66 !important;
+    transition: all 0.15s !important;
+    font-family: 'Syne', sans-serif !important;
+}
+[data-testid="stRadio"] label:has(input:checked) {
+    border-color: #1A1A18 !important;
+    border-width: 1.5px !important;
+    color: #1A1A18 !important;
+    background: #FFFFFF !important;
+}
+[data-testid="stRadio"] label:hover {
+    border-color: #1A1A18 !important;
+    color: #1A1A18 !important;
+}
+[data-testid="stRadio"] input[type="radio"] { display: none !important; }
+
+/* ── Textarea ── */
+.stTextArea textarea {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 12.5px !important;
+    color: #1A1A18 !important;
+    background: #FFFFFF !important;
+    border: 0.5px solid rgba(0,0,0,0.18) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+    line-height: 1.75 !important;
+    resize: vertical !important;
+    transition: border-color 0.15s !important;
+}
+.stTextArea textarea:focus {
+    border-color: #1A1A18 !important;
+    box-shadow: none !important;
+}
+.stTextArea textarea::placeholder { color: #B0AFA8 !important; }
+
+/* ── Text input ── */
+.stTextInput input {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 12.5px !important;
+    color: #1A1A18 !important;
+    background: #FFFFFF !important;
+    border: 0.5px solid rgba(0,0,0,0.18) !important;
+    border-radius: 8px !important;
+    padding: 10px 14px !important;
+    transition: border-color 0.15s !important;
+}
+.stTextInput input:focus {
+    border-color: #1A1A18 !important;
+    box-shadow: none !important;
+}
+
+/* ── Number input ── */
+.stNumberInput input {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 20px !important;
+    font-weight: 500 !important;
+    color: #1A1A18 !important;
+    background: #FFFFFF !important;
+    border: 0.5px solid rgba(0,0,0,0.18) !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+}
+.stNumberInput input:focus {
+    border-color: #1A1A18 !important;
+    box-shadow: none !important;
+}
+
+/* ── File uploader ── */
+[data-testid="stFileUploader"] {
+    background: #FFFFFF !important;
+    border: 1.5px dashed rgba(0,0,0,0.15) !important;
+    border-radius: 10px !important;
+    padding: 28px 20px !important;
+    transition: all 0.15s !important;
+}
+[data-testid="stFileUploader"]:hover {
+    border-color: #1A1A18 !important;
+    background: #F0EFE9 !important;
+}
+[data-testid="stFileUploader"] label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: #1A1A18 !important;
+    font-family: 'Syne', sans-serif !important;
+}
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileUploader"] small {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 12px !important;
+    color: #6B6B66 !important;
+}
+
+/* ── Primary button ── */
+.stButton > button {
+    font-family: 'Syne', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    background: #1A1A18 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 13px 28px !important;
+    width: 100% !important;
+    letter-spacing: 0.01em !important;
+    transition: opacity 0.15s, transform 0.1s !important;
+}
+.stButton > button:hover  { opacity: 0.84 !important; transform: translateY(-1px) !important; }
+.stButton > button:active { transform: scale(0.99) !important; }
+
+/* ── Download button ── */
+[data-testid="stDownloadButton"] > button {
+    font-family: 'Syne', sans-serif !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    background: #1A1A18 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 12px 24px !important;
+    transition: opacity 0.15s !important;
+}
+[data-testid="stDownloadButton"] > button:hover { opacity: 0.84 !important; }
+
+/* ── Alerts ── */
+[data-testid="stAlert"] {
+    border-radius: 8px !important;
+    font-family: 'DM Mono', monospace !important;
+    font-size: 12.5px !important;
+    border-width: 0.5px !important;
+}
+
+/* ── Spinner ── */
+[data-testid="stSpinner"] p {
+    font-family: 'DM Mono', monospace !important;
+    font-size: 13px !important;
+    color: #6B6B66 !important;
+}
+
+/* ── Progress ── */
+[data-testid="stProgress"] > div {
+    background: rgba(0,0,0,0.08) !important;
+    border-radius: 4px !important;
+    height: 3px !important;
+}
+[data-testid="stProgress"] > div > div {
+    background: #1A1A18 !important;
+    border-radius: 4px !important;
+}
+
+/* ── Selectbox ── */
+[data-testid="stSelectbox"] > div > div {
+    background: #FFFFFF !important;
+    border: 0.5px solid rgba(0,0,0,0.18) !important;
+    border-radius: 8px !important;
+    font-family: 'DM Mono', monospace !important;
+    font-size: 13px !important;
+    color: #1A1A18 !important;
+}
+[data-testid="stSelectbox"] > div > div:hover { border-color: #1A1A18 !important; }
+
+/* ── HR divider ── */
+hr {
+    border: none !important;
+    border-top: 0.5px solid rgba(0,0,0,0.12) !important;
+    margin: 28px 0 !important;
+}
+
+/* ── Columns gap ── */
+[data-testid="stColumns"] { gap: 14px !important; }
+
+/* ── Candidate card HTML component ── */
+.cand-card {
+    background: #FFFFFF;
+    border: 0.5px solid rgba(0,0,0,0.13);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+    font-family: 'Syne', sans-serif;
+    user-select: none;
+}
+.cand-card:hover {
+    border-color: #1A1A18;
+    transform: translateX(3px);
+    box-shadow: -3px 0 0 0 #1A1A18;
+}
+.cand-card.selected {
+    border-color: #1A1A18;
+    border-width: 1.5px;
+    box-shadow: -3px 0 0 0 #1A1A18;
+}
+.c-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 300;
+    color: #C0BFB8;
+    min-width: 32px;
+    text-align: right;
+    line-height: 1;
+}
+.c-rank.gold { color: #1A1A18; font-weight: 500; }
+.c-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.c-info { flex: 1; min-width: 0; }
+.c-name { font-size: 14px; font-weight: 600; color: #1A1A18; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-email { font-family: 'DM Mono', monospace; font-size: 11px; color: #6B6B66; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-score-block { text-align: right; flex-shrink: 0; }
+.c-score-num { font-family: 'DM Mono', monospace; font-size: 24px; font-weight: 500; color: #1A1A18; line-height: 1; }
+.c-score-pct { font-size: 12px; color: #6B6B66; }
+.c-bar-bg { width: 72px; background: rgba(0,0,0,0.07); border-radius: 4px; height: 3px; margin-top: 6px; overflow: hidden; margin-left: auto; }
+.c-bar-fill { height: 100%; border-radius: 4px; }
+.c-bar-high { background: #2D6A4F; }
+.c-bar-mid  { background: #92520B; }
+.c-bar-low  { background: #B0AFA8; }
+.c-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    font-family: 'Syne', sans-serif; padding: 2px 8px; border-radius: 3px;
+    margin-top: 4px; letter-spacing: 0.04em;
+}
+.bg-green  { background: #EAF5EE; color: #2D6A4F; }
+.bg-amber  { background: #FDF3E0; color: #92520B; }
+.bg-blue   { background: #EAF1FB; color: #185FA5; }
+
+/* ── Profile panel ── */
+.profile-panel {
+    background: #FFFFFF;
+    border: 0.5px solid rgba(0,0,0,0.13);
+    border-radius: 12px;
+    padding: 28px 28px 24px;
+    font-family: 'Syne', sans-serif;
+}
+.profile-header {
+    display: flex; align-items: flex-start; gap: 18px; margin-bottom: 24px;
+    padding-bottom: 20px; border-bottom: 0.5px solid rgba(0,0,0,0.09);
+}
+.profile-avatar {
+    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+}
+.profile-name  { font-size: 20px; font-weight: 700; color: #1A1A18; line-height: 1.2; margin-bottom: 4px; }
+.profile-email { font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6B66; }
+.profile-score-display {
+    margin-left: auto; text-align: right;
+}
+.psd-num { font-family: 'DM Mono', monospace; font-size: 40px; font-weight: 300; color: #1A1A18; line-height: 1; }
+.psd-label { font-size: 11px; color: #6B6B66; margin-top: 2px; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── Empty state ── */
+.empty-state {
+    text-align: center; padding: 64px 20px;
+    border: 0.5px dashed rgba(0,0,0,0.15); border-radius: 10px;
+    background: #FFFFFF;
+}
+.empty-state p { font-family: 'DM Mono', monospace; font-size: 13px; color: #6B6B66; line-height: 1.85; margin-top: 12px; }
+
+/* ── Back link ── */
+.back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6B66;
+    text-decoration: none; margin-bottom: 32px;
+    border: 0.5px solid rgba(0,0,0,0.13); border-radius: 6px;
+    padding: 6px 14px; background: #FFFFFF;
+    transition: border-color 0.15s, color 0.15s;
+}
+.back-link:hover { border-color: #1A1A18; color: #1A1A18; }
+
+/* ── PDF export row ── */
+.pdf-export-row {
+    display: flex; gap: 12px; align-items: flex-end;
+    background: #FFFFFF; border: 0.5px solid rgba(0,0,0,0.13);
+    border-radius: 10px; padding: 20px 24px; margin-top: 8px;
+}
+
+/* ── Results count ── */
+.results-meta {
+    font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6B66;
+    margin-bottom: 16px;
+}
