@@ -1,7 +1,9 @@
-import streamlit as st
-import pandas as pd
 import os
 import json
+import time
+
+import pandas as pd
+import streamlit as st
 
 from core.pipeline.pipeline_runner import (
     run_complete_pipeline
@@ -15,10 +17,22 @@ from frontend.utils.pdf_generator import (
     generate_pdf_report
 )
 
+from frontend.utils.error_handler import (
+    AppErrorHandler
+)
 
-# =====================================
+from frontend.components.status_tracker import (
+    StatusTracker
+)
+
+from frontend.components.metric_cards import (
+    render_metrics
+)
+
+
+# ============================================================
 # PAGE CONFIG
-# =====================================
+# ============================================================
 
 st.set_page_config(
     page_title="HR Resume Shortlisting Agent",
@@ -26,11 +40,14 @@ st.set_page_config(
 )
 
 
-# =====================================
+# ============================================================
 # LOAD CSS
-# =====================================
+# ============================================================
 
-with open("frontend/styles/style.css") as f:
+with open(
+    "frontend/styles/style.css",
+    encoding="utf-8"
+) as f:
 
     st.markdown(
         f"<style>{f.read()}</style>",
@@ -38,9 +55,18 @@ with open("frontend/styles/style.css") as f:
     )
 
 
-# =====================================
-# HELPER FUNCTIONS
-# =====================================
+# ============================================================
+# SESSION STATE
+# ============================================================
+
+if "pipeline_completed" not in st.session_state:
+
+    st.session_state.pipeline_completed = False
+
+
+# ============================================================
+# HELPERS
+# ============================================================
 
 def save_uploaded_file(
     uploaded_file,
@@ -55,18 +81,22 @@ def save_uploaded_file(
     )
 
     with open(path, "wb") as f:
-        f.write(uploaded_file.getbuffer())
+
+        f.write(
+            uploaded_file.getbuffer()
+        )
 
     return path
 
 
-# =====================================
-# HEADER
-# =====================================
+# ============================================================
+# HERO HEADER
+# ============================================================
 
 st.markdown(
     """
     <div class='hero-container'>
+
         <div class='hero-badge'>
             AI HR ASSISTANT
         </div>
@@ -76,28 +106,35 @@ st.markdown(
         </h1>
 
         <p class='hero-subtitle'>
-            JD Matching • Semantic Ranking • Candidate Evaluation
+            JD Matching
+            <span>•</span>
+            Semantic Ranking
+            <span>•</span>
+            Candidate Evaluation
         </p>
+
     </div>
     """,
     unsafe_allow_html=True
 )
 
 
-# =====================================
+# ============================================================
 # MAIN LAYOUT
-# =====================================
+# ============================================================
 
 left_col, right_col = st.columns(2)
 
 
-# =====================================
-# JD INPUT SECTION
-# =====================================
+# ============================================================
+# JD SECTION
+# ============================================================
 
 with left_col:
 
-    st.markdown("## 📄 Job Description")
+    st.markdown(
+        "## 📄 Job Description"
+    )
 
     jd_option = st.radio(
         "Choose JD Input Method",
@@ -108,6 +145,7 @@ with left_col:
     )
 
     jd_text = ""
+
     jd_file = None
 
     if jd_option == "Write JD":
@@ -135,13 +173,15 @@ We are looking for a Backend Engineer with:
         )
 
 
-# =====================================
-# RESUME UPLOAD SECTION
-# =====================================
+# ============================================================
+# RESUME SECTION
+# ============================================================
 
 with right_col:
 
-    st.markdown("## 📂 Upload Resumes")
+    st.markdown(
+        "## 📂 Upload Resumes"
+    )
 
     resume_files = st.file_uploader(
         "Upload Multiple Resumes",
@@ -155,23 +195,27 @@ with right_col:
     )
 
 
-# =====================================
+# ============================================================
 # PROCESS BUTTON
-# =====================================
+# ============================================================
 
 st.markdown("---")
 
 process_clicked = st.button(
     "🚀 Process Candidates",
-    use_container_width=True
+    width='stretch'
 )
 
 
-# =====================================
+# ============================================================
 # PROCESS PIPELINE
-# =====================================
+# ============================================================
 
 if process_clicked:
+
+    # --------------------------------------------------------
+    # VALIDATION
+    # --------------------------------------------------------
 
     if (
         jd_option == "Write JD"
@@ -203,10 +247,9 @@ if process_clicked:
 
         st.stop()
 
-
-    # =====================================
+    # --------------------------------------------------------
     # SAVE JD
-    # =====================================
+    # --------------------------------------------------------
 
     os.makedirs(
         "data/uploaded_jd",
@@ -219,7 +262,12 @@ if process_clicked:
             "data/uploaded_jd/manual_jd.txt"
         )
 
-        with open(jd_path, "w") as f:
+        with open(
+            jd_path,
+            "w",
+            encoding="utf-8"
+        ) as f:
+
             f.write(jd_text)
 
     else:
@@ -229,10 +277,9 @@ if process_clicked:
             "data/uploaded_jd"
         )
 
-
-    # =====================================
+    # --------------------------------------------------------
     # SAVE RESUMES
-    # =====================================
+    # --------------------------------------------------------
 
     resume_paths = []
 
@@ -245,38 +292,88 @@ if process_clicked:
 
         resume_paths.append(path)
 
+    # --------------------------------------------------------
+    # STATUS TRACKER
+    # --------------------------------------------------------
 
-    # =====================================
-    # RUN COMPLETE PIPELINE
-    # =====================================
+    tracker = StatusTracker()
 
-    with st.spinner(
-        "Processing candidates..."
-    ):
+    try:
+
+        tracker.update(
+            "Reading Job Description..."
+        )
+
+        time.sleep(0.4)
+
+        tracker.update(
+            "Parsing Job Description..."
+        )
+
+        time.sleep(0.4)
+
+        tracker.update(
+            "Processing Resume Files..."
+        )
+
+        time.sleep(0.4)
+
+        tracker.update(
+            "Generating Semantic Embeddings..."
+        )
+
+        time.sleep(0.4)
+
+        tracker.update(
+            "Computing Candidate Scores..."
+        )
+
+        # ----------------------------------------------------
+        # RUN PIPELINE
+        # ----------------------------------------------------
 
         run_complete_pipeline(
             jd_path,
             resume_paths
         )
 
+        tracker.update(
+            "Pipeline Completed Successfully",
+            "success"
+        )
 
-    st.success(
-        "Candidates processed successfully!"
-    )
+        st.session_state.pipeline_completed = True
 
-    st.rerun()
+        st.success(
+            "Candidates processed successfully!"
+        )
+
+        time.sleep(1)
+
+        st.rerun()
+
+    except Exception as e:
+
+        tracker.update(
+            "Pipeline Failed",
+            "error"
+        )
+
+        AppErrorHandler.handle_error(e)
+
+        st.stop()
 
 
-# =====================================
+# ============================================================
 # LOAD SCORES
-# =====================================
+# ============================================================
 
 scores = load_candidate_scores()
 
 
-# =====================================
-# RANKED TABLE
-# =====================================
+# ============================================================
+# RESULTS SECTION
+# ============================================================
 
 if scores:
 
@@ -286,6 +383,10 @@ if scores:
         "## 🏆 Ranked Candidates"
     )
 
+    # --------------------------------------------------------
+    # DATAFRAME
+    # --------------------------------------------------------
+
     df = pd.DataFrame(scores)
 
     df = df.sort_values(
@@ -293,18 +394,30 @@ if scores:
         ascending=False
     )
 
-    df.index = range(1, len(df) + 1)
+    df.index = range(
+        1,
+        len(df) + 1
+    )
+
+    # --------------------------------------------------------
+    # METRICS
+    # --------------------------------------------------------
+
+    render_metrics(df)
+
+    # --------------------------------------------------------
+    # TABLE
+    # --------------------------------------------------------
 
     st.dataframe(
         df,
-        use_container_width=True,
+        width='stretch',
         height=500
     )
 
-
-    # =====================================
-    # SELECT CANDIDATE
-    # =====================================
+    # ========================================================
+    # PROFILE SELECTION
+    # ========================================================
 
     st.markdown("---")
 
@@ -314,21 +427,25 @@ if scores:
     )
 
     selected_row = df[
-        df["display_label"] == selected_label
+        df["display_label"]
+        == selected_label
     ].iloc[0]
 
     st.session_state[
         "selected_candidate_id"
-    ] = selected_row["candidate_id"]
+    ] = selected_row[
+        "candidate_id"
+    ]
 
     st.session_state[
         "selected_candidate_name"
-    ] = selected_row["candidate_name"]
+    ] = selected_row[
+        "candidate_name"
+    ]
 
-
-    # =====================================
-    # OPEN PROFILE PAGE BUTTON
-    # =====================================
+    # ========================================================
+    # PROFILE PAGE
+    # ========================================================
 
     st.page_link(
         "pages/1_Candidate_Profile.py",
@@ -336,10 +453,9 @@ if scores:
         icon="📄"
     )
 
-
-    # =====================================
-    # PDF REPORT GENERATION
-    # =====================================
+    # ========================================================
+    # PDF REPORT
+    # ========================================================
 
     st.markdown("---")
 
@@ -354,51 +470,82 @@ if scores:
 
     if st.button(
         "Generate PDF",
-        use_container_width=True
+        width='stretch'
     ):
 
-        os.makedirs(
-            "data/reports",
-            exist_ok=True
-        )
+        try:
 
-        output_path = os.path.join(
-            "data/reports",
-            f"{report_name}.pdf"
-        )
-
-        generate_pdf_report(
-            df.to_dict("records"),
-            output_path
-        )
-
-        with open(output_path, "rb") as f:
-
-            st.download_button(
-                label="⬇️ Download Report",
-                data=f,
-                file_name=f"{report_name}.pdf",
-                mime="application/pdf"
+            os.makedirs(
+                "data/reports",
+                exist_ok=True
             )
 
+            output_path = os.path.join(
+                "data/reports",
+                f"{report_name}.pdf"
+            )
 
-# =====================================
+            generate_pdf_report(
+                df.to_dict("records"),
+                output_path
+            )
+
+            with open(
+                output_path,
+                "rb"
+            ) as f:
+
+                st.download_button(
+                    label="⬇️ Download Report",
+                    data=f,
+                    file_name=(
+                        f"{report_name}.pdf"
+                    ),
+                    mime="application/pdf"
+                )
+
+        except Exception as e:
+
+            AppErrorHandler.handle_error(e)
+
+
+# ============================================================
 # EMPTY STATE
-# =====================================
+# ============================================================
 
 else:
 
     st.markdown("---")
 
-    st.info(
+    st.markdown(
         """
-Upload a Job Description and candidate resumes.
+        <div class="empty-state">
 
-The system will:
-- Parse resumes
-- Generate embeddings
-- Compute semantic similarity
-- Rank candidates automatically
-- Allow recruiter score overrides
-"""
+            <h3>
+                Upload resumes to begin
+            </h3>
+
+            <p>
+                The system will:
+                <br><br>
+
+                • Parse resumes
+                <br>
+
+                • Generate embeddings
+                <br>
+
+                • Compute semantic similarity
+                <br>
+
+                • Rank candidates automatically
+                <br>
+
+                • Allow recruiter score overrides
+
+            </p>
+
+        </div>
+        """,
+        unsafe_allow_html=True
     )

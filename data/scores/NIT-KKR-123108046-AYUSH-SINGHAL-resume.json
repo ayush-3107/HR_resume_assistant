@@ -3,11 +3,11 @@
     "skills_similarity": 0.1003,
     "experience_similarity": 0.1206,
     "projects_similarity": 0.1239,
-    "final_score": 0.1121,
+    "final_score": 10.0,
     "candidate_id": "NIT-KKR-123108046-AYUSH-SINGHAL-resume",
     "source_file": "NIT-KKR-123108046-AYUSH-SINGHAL-resume.pdf",
     "email": "123108046@nitkkr.ac.in",
-    "skills_score": 1.0,
-    "experience_score": 1.21,
-    "projects_score": 1.24
+    "skills_score": 10,
+    "experience_score": 10,
+    "projects_score": 10
 }

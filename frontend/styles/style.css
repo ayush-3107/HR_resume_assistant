@@ -8,11 +8,75 @@
 /* ── Reset & Base ── */
 *, *::before, *::after { box-sizing: border-box; }
 
+/* ============================================================
+   STREAMLIT SAFE THEME TOKENS
+============================================================ */
+
+:root {
+
+    --bg-primary:
+        var(--background-color);
+
+    --card-bg:
+        rgba(255,255,255,0.72);
+
+    --text-primary:
+        rgba(20,20,20,0.96);
+
+    --text-secondary:
+        rgba(80,80,80,0.9);
+
+    --border-color:
+        rgba(0,0,0,0.08);
+
+    --hover-bg:
+        rgba(0,0,0,0.03);
+
+    --glass-blur: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+
+        --card-bg:
+            rgba(22,26,34,0.72);
+
+        --text-primary:
+            rgba(255,255,255,0.96);
+
+        --text-secondary:
+            rgba(200,200,200,0.78);
+
+        --border-color:
+            rgba(255,255,255,0.08);
+
+        --hover-bg:
+            rgba(255,255,255,0.03);
+    }
+}
+
+
+/* ============================================================
+   APP BASE
+============================================================ */
+
 html, body,
 [data-testid="stAppViewContainer"],
 [data-testid="stApp"] {
-    background-color: #F7F6F2 !important;
-    font-family: 'Syne', sans-serif !important;
+
+    font-family:
+        'Syne', sans-serif !important;
+
+    color:
+        var(--text-primary) !important;
+
+    background:
+        var(--bg-primary) !important;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
 }
 
 [data-testid="stSidebar"]  { display: none !important; }
@@ -93,62 +157,130 @@ h1, h2, h3, h4,
     background: rgba(0,0,0,0.10);
 }
 
-/* ── Radio (JD mode) ── */
+/* ============================================================
+   RADIO BUTTONS
+============================================================ */
+
 [data-testid="stRadio"] > div {
+
     display: flex !important;
+
     flex-direction: row !important;
+
     gap: 12px !important;
+
     flex-wrap: wrap !important;
 }
-[data-testid="stRadio"] label {
-    padding: 10px 22px !important;
-    border: 0.5px solid rgba(0,0,0,0.15) !important;
-    border-radius: 8px !important;
-    background: #FFFFFF !important;
-    cursor: pointer !important;
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #6B6B66 !important;
-    transition: all 0.15s !important;
-    font-family: 'Syne', sans-serif !important;
-}
-[data-testid="stRadio"] label:has(input:checked) {
-    border-color: #1A1A18 !important;
-    border-width: 1.5px !important;
-    color: #1A1A18 !important;
-    background: #FFFFFF !important;
-}
-[data-testid="stRadio"] label:hover {
-    border-color: #1A1A18 !important;
-    color: #1A1A18 !important;
-}
-[data-testid="stRadio"] input[type="radio"] { display: none !important; }
 
-/* ── Textarea ── */
+[data-testid="stRadio"] label {
+
+    background:
+        var(--card-bg) !important;
+
+    border:
+        1px solid var(--border-color) !important;
+
+    border-radius:
+        12px !important;
+
+    padding:
+        12px 20px !important;
+
+    color:
+        var(--text-primary) !important;
+
+    transition:
+        all 0.15s ease !important;
+
+    backdrop-filter:
+        blur(var(--glass-blur));
+}
+
+[data-testid="stRadio"] label:hover {
+
+    border-color:
+        rgba(120,120,255,0.25) !important;
+
+    transform:
+        translateY(-1px);
+}
+
+[data-testid="stRadio"] label:has(input:checked) {
+
+    border:
+        1.5px solid rgba(120,120,255,0.45) !important;
+
+    background:
+        rgba(120,120,255,0.08) !important;
+}
+
+[data-testid="stRadio"] input[type="radio"] {
+
+    display: none !important;
+}
+
+
+/* ============================================================
+   TEXTAREA
+============================================================ */
+
 .stTextArea textarea {
-    font-family: 'DM Mono', monospace !important;
-    font-size: 12.5px !important;
-    color: #1A1A18 !important;
-    background: #FFFFFF !important;
-    border: 0.5px solid rgba(0,0,0,0.18) !important;
-    border-radius: 10px !important;
-    padding: 16px !important;
-    line-height: 1.75 !important;
-    resize: vertical !important;
-    transition: border-color 0.15s !important;
+
+    font-family:
+        'DM Mono', monospace !important;
+
+    font-size:
+        13px !important;
+
+    color:
+        var(--text-primary) !important;
+
+    background:
+        var(--card-bg) !important;
+
+    border:
+        1px solid var(--border-color) !important;
+
+    border-radius:
+        14px !important;
+
+    padding:
+        18px !important;
+
+    line-height:
+        1.75 !important;
+
+    backdrop-filter:
+        blur(var(--glass-blur));
+
+    -webkit-backdrop-filter:
+        blur(var(--glass-blur));
+
+    transition:
+        all 0.18s ease !important;
 }
+
 .stTextArea textarea:focus {
-    border-color: #1A1A18 !important;
-    box-shadow: none !important;
+
+    border-color:
+        rgba(100,100,255,0.4) !important;
+
+    box-shadow:
+        0 0 0 2px rgba(100,100,255,0.08) !important;
 }
-.stTextArea textarea::placeholder { color: #B0AFA8 !important; }
+
+.stTextArea textarea::placeholder {
+
+    color:
+        rgba(140,140,140,0.75) !important;
+}
 
 /* ── Text input ── */
 .stTextInput input {
     font-family: 'DM Mono', monospace !important;
     font-size: 12.5px !important;
     color: #1A1A18 !important;
-    background: #FFFFFF !important;
+    background: var(--card-bg) !important;
     border: 0.5px solid rgba(0,0,0,0.18) !important;
     border-radius: 8px !important;
     padding: 10px 14px !important;
@@ -165,7 +297,7 @@ h1, h2, h3, h4,
     font-size: 20px !important;
     font-weight: 500 !important;
     color: #1A1A18 !important;
-    background: #FFFFFF !important;
+    background: var(--card-bg) !important;
     border: 0.5px solid rgba(0,0,0,0.18) !important;
     border-radius: 8px !important;
     text-align: center !important;
@@ -175,29 +307,38 @@ h1, h2, h3, h4,
     box-shadow: none !important;
 }
 
-/* ── File uploader ── */
+/* ============================================================
+   FILE UPLOADER
+============================================================ */
+
 [data-testid="stFileUploader"] {
-    background: #FFFFFF !important;
-    border: 1.5px dashed rgba(0,0,0,0.15) !important;
-    border-radius: 10px !important;
-    padding: 28px 20px !important;
-    transition: all 0.15s !important;
+
+    background:
+        var(--card-bg) !important;
+
+    border:
+        1.5px dashed var(--border-color) !important;
+
+    border-radius:
+        16px !important;
+
+    padding:
+        32px 24px !important;
+
+    backdrop-filter:
+        blur(var(--glass-blur));
+
+    transition:
+        all 0.18s ease !important;
 }
+
 [data-testid="stFileUploader"]:hover {
-    border-color: #1A1A18 !important;
-    background: #F0EFE9 !important;
-}
-[data-testid="stFileUploader"] label {
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    color: #1A1A18 !important;
-    font-family: 'Syne', sans-serif !important;
-}
-[data-testid="stFileUploaderDropzoneInstructions"] small,
-[data-testid="stFileUploader"] small {
-    font-family: 'DM Mono', monospace !important;
-    font-size: 12px !important;
-    color: #6B6B66 !important;
+
+    border-color:
+        rgba(120,120,255,0.28) !important;
+
+    transform:
+        translateY(-1px);
 }
 
 /* ── Primary button ── */
@@ -258,7 +399,7 @@ h1, h2, h3, h4,
 
 /* ── Selectbox ── */
 [data-testid="stSelectbox"] > div > div {
-    background: #FFFFFF !important;
+    background: var(--card-bg) !important;
     border: 0.5px solid rgba(0,0,0,0.18) !important;
     border-radius: 8px !important;
     font-family: 'DM Mono', monospace !important;
@@ -279,7 +420,7 @@ hr {
 
 /* ── Candidate card HTML component ── */
 .cand-card {
-    background: #FFFFFF;
+    background: var(--card-bg);
     border: 0.5px solid rgba(0,0,0,0.13);
     border-radius: 10px;
     padding: 16px 20px;
@@ -340,7 +481,7 @@ hr {
 
 /* ── Profile panel ── */
 .profile-panel {
-    background: #FFFFFF;
+    background: var(--card-bg);
     border: 0.5px solid rgba(0,0,0,0.13);
     border-radius: 12px;
     padding: 28px 28px 24px;
@@ -367,7 +508,7 @@ hr {
 .empty-state {
     text-align: center; padding: 64px 20px;
     border: 0.5px dashed rgba(0,0,0,0.15); border-radius: 10px;
-    background: #FFFFFF;
+    background: var(--card-bg);
 }
 .empty-state p { font-family: 'DM Mono', monospace; font-size: 13px; color: #6B6B66; line-height: 1.85; margin-top: 12px; }
 
@@ -377,7 +518,7 @@ hr {
     font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6B66;
     text-decoration: none; margin-bottom: 32px;
     border: 0.5px solid rgba(0,0,0,0.13); border-radius: 6px;
-    padding: 6px 14px; background: #FFFFFF;
+    padding: 6px 14px; background: var(--card-bg);
     transition: border-color 0.15s, color 0.15s;
 }
 .back-link:hover { border-color: #1A1A18; color: #1A1A18; }
@@ -385,7 +526,7 @@ hr {
 /* ── PDF export row ── */
 .pdf-export-row {
     display: flex; gap: 12px; align-items: flex-end;
-    background: #FFFFFF; border: 0.5px solid rgba(0,0,0,0.13);
+    background: var(--card-bg); border: 0.5px solid rgba(0,0,0,0.13);
     border-radius: 10px; padding: 20px 24px; margin-top: 8px;
 }
 
@@ -393,4 +534,316 @@ hr {
 .results-meta {
     font-family: 'DM Mono', monospace; font-size: 12px; color: #6B6B66;
     margin-bottom: 16px;
+}
+
+
+/* ============================================================
+   THEME VARIABLES
+============================================================ */
+
+:root {
+
+    --bg-primary: #F7F6F2;
+    --bg-secondary: #FFFFFF;
+
+    --text-primary: #1A1A18;
+    --text-secondary: #6B6B66;
+
+    --border-color: rgba(0,0,0,0.12);
+
+    --card-bg: #FFFFFF;
+
+    --success: #2D6A4F;
+    --warning: #92520B;
+    --danger: #B42318;
+}
+
+@media (prefers-color-scheme: dark) {
+
+    :root {
+
+        --bg-primary: #0F1115;
+        --bg-secondary: #161A22;
+
+        --text-primary: #F3F4F6;
+        --text-secondary: #A1A1AA;
+
+        --border-color:
+            rgba(255,255,255,0.08);
+
+        --card-bg: #161A22;
+    }
+}
+
+/* ============================================================
+   ERROR CARD
+============================================================ */
+
+.error-card {
+
+    background: rgba(180,35,24,0.08);
+
+    border: 1px solid
+        rgba(180,35,24,0.2);
+
+    border-radius: 12px;
+
+    padding: 18px;
+
+    margin: 16px 0;
+}
+
+.error-title {
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    color: #B42318;
+}
+
+.error-message {
+
+    font-size: 14px;
+
+    color: var(--text-secondary);
+}
+
+/* ============================================================
+   STATUS CARD
+============================================================ */
+
+.status-card {
+
+    background: var(--card-bg);
+
+    border: 1px solid
+        var(--border-color);
+
+    border-radius: 10px;
+
+    padding: 12px 16px;
+
+    margin-bottom: 10px;
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+}
+
+/* ============================================================
+   GLASS EFFECT
+============================================================ */
+
+.profile-panel,
+.cand-card,
+.pdf-export-row {
+
+    background:
+        rgba(255,255,255,0.72);
+
+    backdrop-filter:
+        blur(14px);
+
+    -webkit-backdrop-filter:
+        blur(14px);
+}
+
+/* ============================================================
+   DARK MODE TEXT FIXES
+============================================================ */
+
+/* ------------------------------------------------------------
+   HEADINGS
+------------------------------------------------------------ */
+
+h1, h2, h3, h4, h5, h6,
+.stMarkdown h1,
+.stMarkdown h2,
+.stMarkdown h3,
+.stMarkdown h4 {
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   LABELS
+------------------------------------------------------------ */
+
+label,
+.stSelectbox label,
+.stTextInput label,
+.stTextArea label,
+.stFileUploader label,
+.stRadio label {
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   SELECTBOX TEXT
+------------------------------------------------------------ */
+
+[data-testid="stSelectbox"] * {
+
+    color:
+        var(--text-primary) !important;
+}
+
+[data-baseweb="select"] {
+
+    background:
+        var(--card-bg) !important;
+
+    border:
+        1px solid var(--border-color) !important;
+
+    border-radius:
+        12px !important;
+}
+
+[data-baseweb="select"] div {
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   INPUT TEXT FIX
+------------------------------------------------------------ */
+
+input,
+textarea {
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   STREAMLIT INPUT CONTAINERS
+------------------------------------------------------------ */
+
+.stTextInput > div > div,
+.stTextArea > div > div,
+.stSelectbox > div > div {
+
+    background:
+        var(--card-bg) !important;
+
+    border-radius:
+        12px !important;
+}
+
+/* ------------------------------------------------------------
+   DROPDOWN MENU FIX
+------------------------------------------------------------ */
+
+div[role="listbox"] {
+
+    background:
+        #161A22 !important;
+
+    border:
+        1px solid rgba(255,255,255,0.08) !important;
+}
+
+div[role="option"] {
+
+    color:
+        white !important;
+
+    background:
+        transparent !important;
+}
+
+div[role="option"]:hover {
+
+    background:
+        rgba(255,255,255,0.06) !important;
+}
+
+/* ------------------------------------------------------------
+   PDF REPORT INPUT FIX
+------------------------------------------------------------ */
+
+.stTextArea textarea,
+.stTextInput input {
+
+    background:
+        rgba(255,255,255,0.04) !important;
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   EXPANDER FIX
+------------------------------------------------------------ */
+
+.streamlit-expanderHeader {
+
+    color:
+        var(--text-primary) !important;
+}
+
+/* ============================================================
+   PIPELINE LOADER
+============================================================ */
+
+.pipeline-loader {
+
+    background:
+        rgba(120,120,255,0.08);
+
+    border:
+        1px solid rgba(120,120,255,0.14);
+
+    padding:
+        14px 18px;
+
+    border-radius:
+        12px;
+
+    margin-top:
+        12px;
+
+    color:
+        var(--text-primary);
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
+}
+
+.pipeline-success {
+
+    background:
+        rgba(50,200,120,0.08);
+
+    border:
+        1px solid rgba(50,200,120,0.14);
+
+    padding:
+        14px 18px;
+
+    border-radius:
+        12px;
+
+    margin-top:
+        12px;
+
+    color:
+        #4ADE80;
+
+    font-size:
+        14px;
+
+    font-weight:
+        600;
 }
