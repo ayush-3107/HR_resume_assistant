@@ -88,7 +88,7 @@ footer                     { display: none !important; }
 /* ── Main container ── */
 .block-container {
     max-width: 860px !important;
-    padding: 40px 32px 80px !important;
+    padding: 14px 32px 80px !important;
     margin: 0 auto !important;
 }
 
@@ -104,8 +104,8 @@ h1, h2, h3, h4,
 
 /* ── Hero ── */
 .hero-container {
-    padding-bottom: 36px;
-    border-bottom: 0.5px solid rgba(0,0,0,0.12);
+    padding-bottom: 28px;
+    border-bottom: none;
     margin-bottom: 4px;
 }
 .hero-badge {
