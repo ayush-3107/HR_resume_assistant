@@ -1,0 +1,21 @@
+{
+    "candidate_name": "Ayush Singhal",
+    "skills_similarity": 0.1003,
+    "experience_similarity": 0.1206,
+    "education_similarity": 0.6,
+    "projects_similarity": 0.1239,
+    "communication_similarity": 0.4,
+    "final_score": 2.25,
+    "candidate_id": "NIT-KKR-123108046-AYUSH-SINGHAL-resume",
+    "source_file": "NIT-KKR-123108046-AYUSH-SINGHAL-resume.pdf",
+    "email": "123108046@nitkkr.ac.in",
+    "phone": "+91-8950588923",
+    "skills_score": 1,
+    "experience_score": 1,
+    "education_score": 6,
+    "projects_score": 1,
+    "communication_score": 6,
+    "override_reason": "",
+    "human_decision": "Approved",
+    "human_reviewed": true
+}

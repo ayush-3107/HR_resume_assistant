@@ -13,6 +13,9 @@ except Exception:
 
 from core.llm.gemini_client import GeminiClient
 from utils.json_cleaner import extract_json
+from utils.audit_guardrails import (
+    log_human_override
+)
 
 
 st.set_page_config(layout="wide")
@@ -376,6 +379,19 @@ with col1:
         f'<div class="recommendation-pill {rec_class}">{recommendation} • {confidence:.0f}% confidence</div>',
         unsafe_allow_html=True,
     )
+    if candidate_data.get(
+    "human_reviewed",
+    False
+):
+
+        st.success(
+            f"""
+    Human Reviewed ✅
+
+    Decision:
+    {candidate_data.get('human_decision')}
+    """
+        )
 
     info_col1, info_col2, info_col3 = st.columns(3)
     info_col1.metric("Final Score (out of 10)", f"{profile_final_score:.1f}/10")
@@ -440,7 +456,14 @@ with col1:
     # =========================
 
     st.subheader("Edit Scores")
+    st.warning(
+        """
+    AI-generated scores are recommendations only.
 
+    Final hiring decisions require
+    human recruiter review.
+    """
+    )
     skills_score = st.slider(
         "Skills Score",
         0,
@@ -490,7 +513,43 @@ with col1:
             0
         ))
     )
+    override_reason = st.text_area(
 
+    "Recruiter Override Reason",
+
+    value=candidate_data.get(
+        "override_reason",
+        ""
+    ),
+
+    placeholder="""
+                Example:
+                Strong internship experience,
+                good communication,
+                excellent project quality...
+                """
+                )
+    human_decision = st.selectbox(
+
+    "Final Recruiter Decision",
+
+    [
+        "Approved",
+        "Rejected",
+        "Needs Further Review"
+    ],
+
+    index=[
+        "Approved",
+        "Rejected",
+        "Needs Further Review"
+    ].index(
+        candidate_data.get(
+            "human_decision",
+            "Needs Further Review"
+        )
+    )
+)
 
     # Final weighted score
     final_score = (
@@ -533,7 +592,38 @@ with col1:
         candidate_data[
             "final_score"
         ] = round(final_score, 2)
+        candidate_data[
+            "override_reason"
+        ] = override_reason
 
+        candidate_data[
+            "human_decision"
+        ] = human_decision
+
+        candidate_data[
+            "human_reviewed"
+        ] = True
+
+        log_human_override({
+
+    "candidate_id":
+    candidate_id,
+
+    "candidate_name":
+    candidate_name,
+
+    "original_score":
+    profile_final_score,
+
+    "updated_score":
+    round(final_score, 2),
+
+    "override_reason":
+    override_reason,
+
+    "human_decision":
+    human_decision
+})
 
         with open(score_path, "w") as f:
             json.dump(
