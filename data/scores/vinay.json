@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.0848,
+    "experience_similarity": 0.0754,
+    "education_similarity": 0.6,
+    "projects_similarity": 0.1512,
+    "communication_similarity": 0.9,
+    "final_score": 0.2545,
+    "candidate_id": "vinay",
+    "source_file": "vinay.pdf",
+    "email": "vinay537@gmail.com",
+    "phone": "9059409905",
+    "skills_score": 0.85,
+    "experience_score": 0.75,
+    "education_score": 6.0,
+    "projects_score": 1.51,
+    "communication_score": 9.0
+}

@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.065,
+    "experience_similarity": 0.0762,
+    "education_similarity": 0.5,
+    "projects_similarity": 0.0843,
+    "communication_similarity": 0.9,
+    "final_score": 0.2204,
+    "candidate_id": "vansh",
+    "source_file": "vansh.pdf",
+    "email": "vansh314@gmail.com",
+    "phone": "7382371816",
+    "skills_score": 0.65,
+    "experience_score": 0.76,
+    "education_score": 5.0,
+    "projects_score": 0.84,
+    "communication_score": 9.0
+}

@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.1014,
+    "experience_similarity": 0.0559,
+    "education_similarity": 0.8,
+    "projects_similarity": 0.1265,
+    "communication_similarity": 0.9,
+    "final_score": 0.2797,
+    "candidate_id": "shubham",
+    "source_file": "shubham.pdf",
+    "email": "shubham565@gmail.com",
+    "phone": "9822552286",
+    "skills_score": 1.01,
+    "experience_score": 0.56,
+    "education_score": 8.0,
+    "projects_score": 1.27,
+    "communication_score": 9.0
+}

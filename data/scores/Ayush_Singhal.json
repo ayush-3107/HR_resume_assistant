@@ -2,17 +2,17 @@
     "candidate_name": "Ayush Singhal",
     "skills_similarity": 0.1039,
     "experience_similarity": 0.1016,
-    "education_similarity": 1.0,
+    "education_similarity": 0.6,
     "projects_similarity": 0.1239,
-    "communication_similarity": 0.7,
-    "final_score": 0.3014,
+    "communication_similarity": 0.8,
+    "final_score": 0.2514,
     "candidate_id": "Ayush_Singhal",
     "source_file": "Ayush_Singhal.pdf",
     "email": "ayushsinghal3107@gmail.com",
     "phone": "8950588923",
     "skills_score": 1.04,
     "experience_score": 1.02,
-    "education_score": 10.0,
+    "education_score": 6.0,
     "projects_score": 1.24,
-    "communication_score": 7.0
+    "communication_score": 8.0
 }

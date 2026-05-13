@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.1173,
+    "experience_similarity": 0.0784,
+    "education_similarity": 0.6,
+    "projects_similarity": 0.0666,
+    "communication_similarity": 0.4,
+    "final_score": 0.1981,
+    "candidate_id": "sambhav",
+    "source_file": "sambhav.pdf",
+    "email": "sambhav171@gmail.com",
+    "phone": "7966863245",
+    "skills_score": 1.17,
+    "experience_score": 0.78,
+    "education_score": 6.0,
+    "projects_score": 0.67,
+    "communication_score": 4.0
+}
