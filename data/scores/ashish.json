@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.1542,
+    "experience_similarity": 0.0762,
+    "education_similarity": 0.9,
+    "projects_similarity": 0.1372,
+    "communication_similarity": 0.5,
+    "final_score": 0.2777,
+    "candidate_id": "ashish",
+    "source_file": "ashish.pdf",
+    "email": "ashish560@gmail.com",
+    "phone": "8655068368",
+    "skills_score": 1.54,
+    "experience_score": 0.76,
+    "education_score": 9.0,
+    "projects_score": 1.37,
+    "communication_score": 5.0
+}

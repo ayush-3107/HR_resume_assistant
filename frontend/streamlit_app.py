@@ -29,6 +29,10 @@ from frontend.components.metric_cards import (
     render_metrics
 )
 
+from utils.file_guardrails import (
+    validate_uploaded_file
+)
+
 
 # ============================================================
 # PAGE CONFIG
@@ -285,11 +289,23 @@ if process_clicked:
 
     for resume in resume_files:
 
+        valid, msg = validate_uploaded_file(
+            resume
+        )
+    
+        if not valid:
+        
+            st.error(
+                f"{resume.name}: {msg}"
+            )
+    
+            st.stop()
+    
         path = save_uploaded_file(
             resume,
             "data/uploaded_resumes"
         )
-
+    
         resume_paths.append(path)
 
     # --------------------------------------------------------

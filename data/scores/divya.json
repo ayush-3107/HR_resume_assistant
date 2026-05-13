@@ -1,0 +1,18 @@
+{
+    "candidate_name": "Technical Skills",
+    "skills_similarity": 0.1271,
+    "experience_similarity": 0.0754,
+    "education_similarity": 1.0,
+    "projects_similarity": 0.2331,
+    "communication_similarity": 1.0,
+    "final_score": 0.3536,
+    "candidate_id": "divya",
+    "source_file": "divya.pdf",
+    "email": "divya238@gmail.com",
+    "phone": "7789978042",
+    "skills_score": 1.27,
+    "experience_score": 0.75,
+    "education_score": 10.0,
+    "projects_score": 2.33,
+    "communication_score": 10.0
+}
