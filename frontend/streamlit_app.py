@@ -292,20 +292,20 @@ if process_clicked:
         valid, msg = validate_uploaded_file(
             resume
         )
-    
+
         if not valid:
-        
+
             st.error(
                 f"{resume.name}: {msg}"
             )
-    
+
             st.stop()
-    
+
         path = save_uploaded_file(
             resume,
             "data/uploaded_resumes"
         )
-    
+
         resume_paths.append(path)
 
     # --------------------------------------------------------
@@ -398,7 +398,14 @@ if scores:
     st.markdown(
         "## 🏆 Ranked Candidates"
     )
+    st.info(
+        """
+    AI-generated scores are recommendations only.
 
+    Final hiring decisions require
+    human recruiter review.
+    """
+    )
     # --------------------------------------------------------
     # DATAFRAME
     # --------------------------------------------------------

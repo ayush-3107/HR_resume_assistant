@@ -5,6 +5,9 @@ from core.resume_parser.parser_runner import (
     parse_resume
 )
 
+from utils.prompt_guardrails import (
+    sanitize_text
+)
 
 OUTPUT_FOLDER = "data/parsed_resumes"
 

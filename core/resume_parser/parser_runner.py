@@ -12,6 +12,10 @@ from core.resume_parser.candidate_structurer import (
     build_candidate_json
 )
 
+from utils.prompt_guardrails import (
+    sanitize_text
+)
+
 
 INPUT_FOLDER = "data/uploaded_resumes"
 OUTPUT_FOLDER = "data/parsed_resumes"
@@ -31,7 +35,8 @@ def parse_resume(file_path: str):
 
     else:
         raise ValueError("Unsupported file format")
-
+    # Guardrail implemented for preventing prompt injection 
+    text = sanitize_text(text)
     cleaned_text = clean_resume_text(text)
 
     candidate_json = build_candidate_json(cleaned_text)
